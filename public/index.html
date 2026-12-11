@@ -4,141 +4,222 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parker Knapp</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <meta name="description" content="Parker Knapp — Software Engineer. AWS & ITIL certified. Linux, Python, SQL, Java.">
+    <meta name="theme-color" content="#0b0b0e">
     <link rel="icon" href="assets/webicon.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="app">
-        <div class="main-container">
-            <nav class="sidebar">
-                <div class="navigation-circle">
-                    <button class="nav-button" @click="showSection('about')" title="About Me">
-                        <i class="fas fa-user"></i>
-                    </button>
-                    <button class="nav-button" @click="showSection('experience')" title="Experience">
-                        <i class="fas fa-briefcase"></i>
-                    </button>
-                    <button class="nav-button" @click="showSection('projects')" title="Projects">
-                        <i class="fas fa-code"></i>
-                    </button>
-                    <button class="nav-button" @click="showSection('skills')" title="Skills">
-                        <i class="fas fa-cogs"></i>
-                    </button>
-                    <button class="nav-button" @click="showSection('contact')" title="Contact">
-                        <i class="fas fa-envelope"></i>
-                    </button>
-                </div>
-            </nav>
-            <main class="content-area">
-                <!-- About Section -->
-                <section v-if="activeSection === 'about'" id="about" class="content-section">
-                    <h1>About Me</h1>
-                    <div class="profile-container">
-                        <img class="profile-photo" src="assets/ProfilePic.jpg" alt="Profile Photo">
-
-                        <div class="profile-info">
-                            <p>{{ aboutMe.greeting }}</p>
-                            <p>{{ aboutMe.introduction }}</p>
-                            <p>{{ aboutMe.passions }}</p>
-                            <p>{{ aboutMe.hobbies }}</p>
-
-                            <a :href="aboutMe.resumeURL" download class="download-resume">
-                                <i class="fas fa-download"></i> Download Resume
-                            </a>
-
-                            <div class="social-links">
-                                <a v-if="contact.linkedin" :href="contact.linkedin" class="social-link" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </a>
-                                <a v-if="contact.github" :href="contact.github" class="social-link" target="_blank" rel="noopener noreferrer">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Experience Section -->
-                <section v-if="activeSection === 'experience'" id="experience" class="content-section">
-                    <h1>Experience</h1>
-                    <div class="timeline-snake">
-                        <div v-for="(item, index) in timeline" :key="index" class="snake-item">
-                            <div class="item-card">
-                                <span class="card-year">{{ item.date }}</span>
-                                <h3>{{ item.title }}</h3>
-                                <p>{{ item.description }}</p>
-                            </div>
-                            <div v-if="index < timeline.length - 1" class="snake-arrow">
-                                <i class="fas" :class="getArrowDirection(index)"></i>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Projects Section -->
-                <section v-if="activeSection === 'projects'" id="projects" class="content-section">
-                    <h1>Projects</h1>
-                    <div v-for="(project, index) in projects" :key="index" class="project-item">
-                        <h3>{{ project.name }}</h3>
-                        <p>{{ project.description }}</p>
-                        <p><strong>Technologies:</strong> {{ project.technologies.join(', ') }}</p>
-                        <p v-if="project.link"><a :href="project.link" target="_blank" rel="noopener noreferrer">View Project</a></p>
-                    </div>
-                    <p v-if="!projects.length">Your projects will go here. Add items to the 'projects' array in main.js.</p>
-                </section>
-
-                <!-- Skills Section -->
-                <section v-if="activeSection === 'skills'" id="skills" class="content-section">
-                    <h1>Skills</h1>
-                    <div v-for="(category, index) in skills" :key="index" class="skills-category">
-                        <h2>{{ category.name }}</h2>
-
-                        <!-- For skills with proficiency levels -->
-                        <div v-if="category.showBars" class="skills-with-bars">
-                            <div v-for="(skill, i) in category.items" :key="i" class="skill-with-bar">
-                                <div class="skill-name">
-                                    <span>{{ skill.name }}</span>
-                                    <span>{{ skill.level }}%</span>
-                                </div>
-                                <div class="skill-progress">
-                                    <div class="skill-progress-fill" :style="{ width: skill.level + '%' }"></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- For skills without proficiency levels (tags) -->
-                        <ul v-else class="skills-list">
-                            <li v-for="(skill, i) in category.items" :key="i">
-                                {{ typeof skill === 'string' ? skill : skill.name }}
-                            </li>
-                        </ul>
-                    </div>
-                </section>
-
-                <!-- Contact Section -->
-                <section v-if="activeSection === 'contact'" id="contact" class="content-section">
-                    <h1>Contact</h1>
-                    <p>You can reach me via:</p>
-                    <ul>
-                        <li><strong>Email:</strong> <a :href="'mailto:' + contact.email">{{ contact.email }}</a></li>
-                        <li v-if="contact.linkedin"><strong>LinkedIn:</strong> <a :href="contact.linkedin" target="_blank" rel="noopener noreferrer">{{ contact.linkedinName || contact.linkedin }}</a></li>
-                        <li v-if="contact.github"><strong>GitHub:</strong> <a :href="contact.github" target="_blank" rel="noopener noreferrer">{{ contact.githubName || contact.github }}</a></li>
-                        <li v-if="contact.phone"><strong>Phone:</strong> {{ contact.phone }}</li>
-                    </ul>
-                </section>
-            </main>
-            <div class="right-sidebar">
-                <div class="quote-box">
-                    <p class="quote-text">"{{ currentQuote.text }}"</p>
-                    <p class="quote-author">— {{ currentQuote.author }}</p>
-                </div>
+    <div id="app" v-cloak>
+        <!-- Top navigation -->
+        <header class="nav" :class="{ scrolled: scrolled }">
+            <div class="nav-inner">
+                <a href="#top" class="brand" @click="menuOpen = false">
+                    <span class="brand-mark">PK</span>
+                    <span class="brand-name">Parker Knapp</span>
+                </a>
+                <nav class="nav-links" :class="{ open: menuOpen }">
+                    <a v-for="s in sections" :key="s.id" :href="'#' + s.id"
+                       :class="{ active: activeSection === s.id }" @click="menuOpen = false">{{ s.label }}</a>
+                    <a :href="profile.resumeURL" download class="nav-cta">
+                        <i class="fas fa-download"></i> Resume
+                    </a>
+                </nav>
+                <button class="menu-toggle" @click="menuOpen = !menuOpen" :aria-expanded="menuOpen" aria-label="Toggle menu">
+                    <i class="fas" :class="menuOpen ? 'fa-xmark' : 'fa-bars'"></i>
+                </button>
             </div>
-        </div>
+        </header>
+
+        <main id="top">
+            <!-- Hero -->
+            <section class="hero container">
+                <div class="hero-text reveal">
+                    <p class="status"><span class="dot"></span> Open to software engineering roles</p>
+                    <h1>Hi, I'm <span class="accent">Parker Knapp</span>.</h1>
+                    <p class="headline">{{ profile.headline }}</p>
+                    <p class="lede">{{ profile.tagline }}</p>
+                    <div class="hero-actions">
+                        <a :href="profile.resumeURL" download class="btn btn-primary">
+                            <i class="fas fa-download"></i> Download Resume
+                        </a>
+                        <a href="#contact" class="btn btn-ghost">
+                            <i class="fas fa-paper-plane"></i> Get in touch
+                        </a>
+                    </div>
+                    <div class="socials">
+                        <a :href="contact.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a :href="contact.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a :href="'mailto:' + contact.email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="hero-photo reveal">
+                    <div class="photo-frame">
+                        <img src="assets/ProfilePic.jpg" alt="Parker Knapp">
+                    </div>
+                    <div class="badge-float">
+                        <i class="fab fa-aws"></i>
+                        <span>AWS Certified</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About -->
+            <section id="about" class="section container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">01 — About</span>
+                    <h2>About me</h2>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text reveal">
+                        <p v-for="(p, i) in profile.about" :key="i">{{ p }}</p>
+                    </div>
+                    <div class="stats reveal">
+                        <div class="stat" v-for="stat in stats" :key="stat.label">
+                            <span class="stat-value">{{ stat.value }}</span>
+                            <span class="stat-label">{{ stat.label }}</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="section container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">02 — Experience</span>
+                    <h2>Where I've worked</h2>
+                </div>
+                <ol class="timeline">
+                    <li v-for="job in experience" :key="job.company" class="timeline-item reveal">
+                        <div class="timeline-dot"></div>
+                        <div class="card">
+                            <div class="card-top">
+                                <div>
+                                    <h3>{{ job.role }}</h3>
+                                    <p class="muted">{{ job.company }}</p>
+                                </div>
+                                <span class="pill">{{ job.dates }}</span>
+                            </div>
+                            <ul class="bullets">
+                                <li v-for="(b, i) in job.bullets" :key="i">{{ b }}</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Projects -->
+            <section id="projects" class="section container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">03 — Projects</span>
+                    <h2>Things I've built</h2>
+                </div>
+                <div class="project-grid">
+                    <article v-for="project in projects" :key="project.name" class="card project reveal">
+                        <div class="project-head">
+                            <span class="project-icon"><i :class="project.icon"></i></span>
+                            <a v-if="project.link" :href="project.link" target="_blank" rel="noopener noreferrer"
+                               class="project-link" :aria-label="'View ' + project.name + ' on GitHub'">
+                                <i class="fab fa-github"></i>
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                        <h3>{{ project.name }}</h3>
+                        <ul class="bullets">
+                            <li v-for="(b, i) in project.bullets" :key="i">{{ b }}</li>
+                        </ul>
+                        <div class="tags">
+                            <span v-for="t in project.technologies" :key="t" class="tag">{{ t }}</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section id="skills" class="section container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">04 — Skills</span>
+                    <h2>Technical toolkit</h2>
+                </div>
+                <div class="skills-grid">
+                    <div v-for="cat in skills" :key="cat.name" class="card skill-card reveal">
+                        <h3><i :class="cat.icon"></i> {{ cat.name }}</h3>
+                        <div class="tags">
+                            <span v-for="item in cat.items" :key="item" class="tag tag-lg">{{ item }}</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Credentials -->
+            <section id="credentials" class="section container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">05 — Credentials</span>
+                    <h2>Certifications &amp; education</h2>
+                </div>
+                <div class="cred-grid">
+                    <div v-for="c in certifications" :key="c.name" class="card cred reveal">
+                        <span class="cred-icon"><i :class="c.icon"></i></span>
+                        <div>
+                            <h3>{{ c.name }}</h3>
+                            <p class="muted">{{ c.issuer }} · {{ c.date }}</p>
+                        </div>
+                    </div>
+                    <div v-for="e in education" :key="e.school" class="card cred reveal">
+                        <span class="cred-icon"><i class="fas fa-graduation-cap"></i></span>
+                        <div>
+                            <h3>{{ e.school }}</h3>
+                            <p>{{ e.detail }}</p>
+                            <p class="muted">{{ e.dates }}</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact -->
+            <section id="contact" class="section container">
+                <div class="contact-card reveal">
+                    <span class="eyebrow">06 — Contact</span>
+                    <h2>Let's work together</h2>
+                    <p class="lede">I'm currently looking for software engineering opportunities. Whether you have a role in mind or just want to connect, my inbox is open.</p>
+                    <div class="contact-grid">
+                        <a class="contact-item" :href="'mailto:' + contact.email">
+                            <i class="fas fa-envelope"></i>
+                            <span><small>Email</small>{{ contact.email }}</span>
+                        </a>
+                        <a class="contact-item" :href="'tel:' + contact.phone.replace(/[^0-9+]/g, '')">
+                            <i class="fas fa-phone"></i>
+                            <span><small>Phone</small>{{ contact.phone }}</span>
+                        </a>
+                        <a class="contact-item" :href="contact.linkedin" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-linkedin-in"></i>
+                            <span><small>LinkedIn</small>Parker Knapp</span>
+                        </a>
+                        <a class="contact-item" :href="contact.github" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-github"></i>
+                            <span><small>GitHub</small>parkerk23</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer container">
+            <transition name="fade" mode="out-in">
+                <blockquote :key="currentQuote.text" class="quote">
+                    “{{ currentQuote.text }}”
+                    <cite>— {{ currentQuote.author }}</cite>
+                </blockquote>
+            </transition>
+            <p class="muted small">© {{ year }} Parker Knapp · Built with Vue.js</p>
+        </footer>
     </div>
 
-    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
     <script src="main.js"></script>
 </body>
 </html>
-
