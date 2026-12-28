@@ -131,6 +131,10 @@
                         <div class="tags">
                             <span v-for="t in project.technologies" :key="t" class="tag">{{ t }}</span>
                         </div>
+                        <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener noreferrer"
+                           class="project-demo" :aria-label="'Open ' + project.name + ' (new tab)'">
+                            Open live site <i class="fas fa-arrow-up-right-from-square"></i>
+                        </a>
                     </article>
                 </div>
             </section>

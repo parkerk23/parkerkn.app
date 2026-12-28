@@ -18,7 +18,7 @@ createApp({
             { value: "B.S.", label: "Software Engineering, WGU" },
             { value: "2", label: "Industry certifications" },
             { value: "7+", label: "Years of customer-facing experience" },
-            { value: "6", label: "Featured projects" }
+            { value: "7", label: "Featured projects" }
         ];
 
         // ---------- Experience ----------
@@ -74,7 +74,8 @@ createApp({
                     "Designed a modular rules engine validated with property-based testing (fast-check) against 27 correctness properties covering role abilities, poisoning, and win conditions."
                 ],
                 technologies: ["Node.js", "Express", "Socket.IO", "JavaScript", "fast-check", "Tailwind CSS"],
-                link: "https://github.com/parkerk23/BOtCTAutohost"
+                link: "https://github.com/parkerk23/BOtCTAutohost",
+                demo: "https://d17assertqpyoo.cloudfront.net"
             },
             {
                 name: "MovieStat",
@@ -91,7 +92,19 @@ createApp({
                 bullets: [
                     "Developed a social media application for sharing hobbies with an incentivized leveling system."
                 ],
-                technologies: ["Dart", "Flutter", "Supabase"]
+                technologies: ["Dart", "Flutter", "Supabase"],
+                demo: "https://d1fcywd585eoad.cloudfront.net"
+            },
+            {
+                name: "TipTracker",
+                icon: "fas fa-receipt",
+                bullets: [
+                    "Built a tip tracker for restaurant and bar shifts that logs cash, card, and hours, then shows hourly rates, best days, and slow seasons.",
+                    "Runs on AWS with a Cognito login, API Gateway, Lambda, and DynamoDB. The live app is private, so visitors will see the sign-in page."
+                ],
+                technologies: ["JavaScript", "AWS Lambda", "API Gateway", "DynamoDB", "Cognito"],
+                link: "https://github.com/parkerk23/TipTracker",
+                demo: "https://d350v64j64q1gt.cloudfront.net"
             },
             {
                 name: "parkerkn.app",
@@ -100,7 +113,8 @@ createApp({
                     "Deployed this personal resume web application to showcase technical projects and documentation."
                 ],
                 technologies: ["Vue.js", "Node.js", "HTML5", "CSS"],
-                link: "https://github.com/parkerk23/parkerkn.app"
+                link: "https://github.com/parkerk23/parkerkn.app",
+                demo: "https://parkerkn.app"
             }
         ];
 
