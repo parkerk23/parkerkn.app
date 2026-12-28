@@ -75,7 +75,7 @@ createApp({
                 ],
                 technologies: ["Node.js", "Express", "Socket.IO", "JavaScript", "fast-check", "Tailwind CSS"],
                 link: "https://github.com/parkerk23/BOtCTAutohost",
-                demo: "https://d17assertqpyoo.cloudfront.net"
+                demo: "https://clocktower.parkerkn.app"
             },
             {
                 name: "MovieStat",
@@ -93,7 +93,7 @@ createApp({
                     "Developed a social media application for sharing hobbies with an incentivized leveling system."
                 ],
                 technologies: ["Dart", "Flutter", "Supabase"],
-                demo: "https://d1fcywd585eoad.cloudfront.net"
+                demo: "https://anthesis.parkerkn.app"
             },
             {
                 name: "TipTracker",
@@ -104,7 +104,7 @@ createApp({
                 ],
                 technologies: ["JavaScript", "AWS Lambda", "API Gateway", "DynamoDB", "Cognito"],
                 link: "https://github.com/parkerk23/TipTracker",
-                demo: "https://d350v64j64q1gt.cloudfront.net"
+                demo: "https://tips.parkerkn.app"
             },
             {
                 name: "parkerkn.app",
